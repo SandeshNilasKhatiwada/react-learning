@@ -1,15 +1,16 @@
+import { useRef } from "react";
 import "./App.css";
-import { UserProvider } from "./components/UserContext";
-import UserProfile from "./components/UserProfile";
-import UserUpdateContext from "./components/UserUpdateContext";
 
 function App() {
+  const inputElement = useRef(null);
+const focusInput = () =>{
+  inputElement.current.focus()
+  inputElement.current.value = "Sandesh Name "
+}
   return (
     <div>
-      <UserProvider>
-        <UserProfile />
-        <UserUpdateContext />
-      </UserProvider>
+      <input type="text" ref={inputElement} />
+      <button onClick={()=> focusInput()}>Focus & Write Code</button>
     </div>
   );
 }
